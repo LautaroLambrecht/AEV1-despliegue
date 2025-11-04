@@ -7,6 +7,6 @@
 </head>
 <body>
     <h1>Has ganado!</h1>
-    <a href="index.php">Volver a intentar</a>
+    <a href="index.php">Volver a intentar!</a>
 </body>
 </html>
