@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$finished) {
             $_SESSION['finished'] = true;
         }
 
-        header("Location: index.php");
+        header("Location: resultados.php");
         exit;
     }
 }
@@ -76,16 +76,20 @@ $remaining = $MAX_ATTEMPTS - count($_SESSION['attempts']);
 <div class="container">
   <h2>Mastermind Numérico</h2>
   <p>Adivina el número de <?= $NUM_DIGITS ?> cifras distintas.<br>
+    <?php ?>
+        <h3>🎉 ¡Correcto! El número era <?= htmlspecialchars($secret) ?>.</h3>
+      <?php ?>
      Tienes <?= $MAX_ATTEMPTS ?> intentos.</p>
 
   <?php if (!$finished): ?>
-    <form method="post">
-      <input type="text" name="guess" maxlength="<?= $NUM_DIGITS ?>" required autofocus placeholder="Ej: 123">
-      <button type="submit">Intentar</button>
-    </form>
-    <?php if ($message): ?><p class="message"><?= htmlspecialchars($message) ?></p><?php endif; ?>
-    <p>Intentos restantes: <?= $remaining ?></p>
-  <?php else: ?>
+  <form method="post">
+    <p><strong>Número generado (debug): <?= htmlspecialchars($secret) ?></strong></p> <!-- 🔹 Línea añadida -->
+    <input type="text" name="guess" maxlength="<?= $NUM_DIGITS ?>" required autofocus placeholder="Ej: 123">
+    <button type="submit">Intentar</button>
+  </form>
+  <?php if ($message): ?><p class="message"><?= htmlspecialchars($message) ?></p><?php endif; ?>
+  <p>Intentos restantes: <?= $remaining ?></p>
+<?php else: ?>
     <div class="result">
       <?php if ($won): ?>
         <h3>🎉 ¡Correcto! El número era <?= htmlspecialchars($secret) ?>.</h3>
